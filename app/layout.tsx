@@ -14,6 +14,7 @@ const RootLayout = async ({ children }: { children: ReactNode }) => {
     <html lang="en">
       <body className="bg-[#091414] font-sans text-zinc-100 antialiased scheme-dark">
         <AppHeader />
+        <SignInWelcome />
         {children}
         </body>
     </html>
