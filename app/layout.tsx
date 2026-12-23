@@ -1,8 +1,10 @@
 import "./globals.css";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import { auth } from "@clerk/nextjs/server";
 import { ClerkProvider } from "@clerk/nextjs";
 import { AppHeader, SignInWelcome } from "./_components";
+import { WorkspaceProvider } from "./_components/workspace/WorkSpaceProvider";
 
 export const metadata: Metadata = {
   title: "AI Assistant",
@@ -10,13 +12,23 @@ export const metadata: Metadata = {
 };
 
 const RootLayout = async ({ children }: { children: ReactNode }) => {
+  const { userId } = await auth();
   return (
     <html lang="en">
       <body className="bg-[#091414] font-sans text-zinc-100 antialiased scheme-dark">
-        <AppHeader />
-        <SignInWelcome />
-        {children}
-        </body>
+        <ClerkProvider>
+          {userId ? (
+            <WorkspaceProvider>
+              <div>
+                <AppHeader />
+                {children}
+              </div>
+            </WorkspaceProvider>
+          ) : (
+            <SignInWelcome />
+          )}
+        </ClerkProvider>
+      </body>
     </html>
   );
 };
