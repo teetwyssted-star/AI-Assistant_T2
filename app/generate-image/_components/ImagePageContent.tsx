@@ -23,13 +23,19 @@ export const ImagePageContent = ({ children }: PropsWithChildren) => {
             {pending ? (
               <p>Generating image...</p>
             ) : image ? (
-              <div className="w-full space-y-4">
+              <div className="mx-auto w-full space-y-3 max-w-[500px]">
                 <img src={image.url} alt={image.prompt} className="w-full rounded-2xl" />
 
-                <a href={image.url} download={`${image.prompt}.png`} className="flex items-center justify-center gap-2 rounded-xl bg-teal-600 px-4 py-2 text-white">
-                  <Download/>
-                  Download
-                </a>
+                <div className="flex w-full items-center justify-between gap-2">
+                  <p className="min-w-0 break-words text-sm text-zinc-400">{image.prompt}</p>
+                  <a 
+                  href={image.url} 
+                  download={`${image.prompt}.png`} 
+                  className="flex h-10 w-[116px] shrink-0 items-center justify-center gap-2 rounded-xl bg-[#5EEAD4] px-3 py-2 text-sm font-medium text-[#091414]">
+                    <Download  size={16}/>
+                    Download
+                  </a>
+                </div>
               </div>
             ) : (
               <div className="max-w-sm space-y-3 text-center">

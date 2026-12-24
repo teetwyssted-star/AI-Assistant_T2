@@ -19,7 +19,7 @@ const RootLayout = async ({ children }: { children: ReactNode }) => {
         <ClerkProvider>
           {userId ? (
             <WorkspaceProvider>
-              <div>
+              <div className="flex h-dvh flex-col overflow-hidden">
                 <AppHeader />
                 {children}
               </div>
